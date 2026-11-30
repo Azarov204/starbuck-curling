@@ -4,9 +4,10 @@ import { PageHero } from "../components/PageHero.jsx";
 import { SectionTitle } from "../components/SectionTitle.jsx";
 
 const rentalFeatures = [
-  "Licensed lounge for up to x guests",
-  "Three sheets of curling ice",
-  "Kitchen and serving area",
+  "3 sheets of keen curling ice",
+  "Lounge and full-service bar",
+  "Popcorn machine",
+  "75\" TV with the latest sports coverage",
   "Tables, chairs, and accessible washrooms",
 ];
 
@@ -22,7 +23,7 @@ export function FacilityPage() {
           />
           <div className="prose">
             <p className="lead">
-              A practical, welcoming venue for bonspiels, celebrations,
+              A welcoming venue for bonspiels, celebrations,
               meetings, and community events in the heart of Starbuck.
             </p>
             <p>
@@ -39,7 +40,7 @@ export function FacilityPage() {
             <span className="eyebrow light">Rent the club</span>
             <h2>Make the space yours.</h2>
             <p>
-              From family socials to staff curling nights, our volunteer team
+              From family socials to glow curling nights, our team
               can help with ice time, lounge access, and the details that make
               an event run smoothly.
             </p>
