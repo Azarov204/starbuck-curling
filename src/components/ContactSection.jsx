@@ -46,9 +46,7 @@ export function ContactSection({ showMap = false }) {
             >
               <MapPin size={20} />
               <span>
-                60 Arena Blvd
-                <br />
-                Starbuck, MB R0G 2P0
+                60 Arena Blvd, Starbuck, MB R0G 2P0
               </span>
             </a>
             <a href="tel:+12047352463">

@@ -52,7 +52,7 @@ html {
   max-width: 1240px;
   height: 100px;
   margin: auto;
-  padding: 0 28px;
+  padding: 0 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -437,13 +437,13 @@ html {
 .contact-section {
   background: var(--blue);
   color: white;
-  padding-top: 110px;
+  padding-top: 100px;
 }
 .contact-grid {
   padding: 0 28px 105px;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
-  gap: 9vw;
+  gap: 5vw;
 }
 .contact-copy h2 {
   color: white;
@@ -455,12 +455,9 @@ html {
 }
 .contact-details {
   display: grid;
-  gap: 19px;
+  gap: 18px;
 }
-.contact-details a {
-  width: fit-content;
-  max-width: 100%;
-}
+.contact-details a,
 .contact-details > div {
   display: flex;
   align-items: flex-start;
@@ -469,6 +466,7 @@ html {
   text-decoration: none;
   font-size: 0.9rem;
   line-height: 1.65;
+  max-width: max-content;
 }
 .contact-details svg {
   color: var(--cream);
@@ -487,8 +485,8 @@ html {
 }
 .contact-form label {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
   margin-bottom: 22px;
 }
 .contact-form label span {
@@ -502,7 +500,7 @@ html {
   border: 1px solid #d6dcdf;
   background: #fbfbf9;
   padding: 13px 14px;
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   outline: none;
   border-radius: 0;
 }
@@ -821,8 +819,8 @@ html {
 
 @media (max-width: 800px) {
   .nav-shell {
-    height: 68px;
-    padding: 0 20px;
+    height: 72px;
+    padding: 0 30px;
   }
   .desktop-nav {
     display: none;
@@ -839,7 +837,7 @@ html {
     padding: 24px;
     background-image: linear-gradient(to bottom, var(--cream), #ffffff);
     flex-direction: column;
-    max-height: calc(100dvh - 68px);
+    max-height: calc(100dvh - 72px);
     overflow-y: auto;
     border-bottom: 1px solid var(--line);
   }
