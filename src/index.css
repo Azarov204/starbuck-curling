@@ -5,10 +5,11 @@
   --cream: #fff2be;
   --cream-hover: #f6eaba;
   --paper: #f8f6ef;
-  --ink: #173044;
+  --ink: #132839;
   --blue: #123b5d;
   --grey-blue: #123b5db0;
   --red: #c9343b;
+  --dark-red: #8b0000;
   --line: #d9ddd9;
   --serif: "DM Serif Display", Georgia, serif;
   --sans: "Manrope", sans-serif;
@@ -50,7 +51,7 @@ html {
 }
 .nav-shell {
   max-width: 1240px;
-  height: 100px;
+  height: 90px;
   margin: auto;
   padding: 0 30px;
   display: flex;
@@ -102,12 +103,12 @@ html {
 }
 .club-mark--compact strong {
   font-family: var(--sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   margin-top: 2px;
 }
 .club-mark-logo--compact {
-  width: 64px;
+  width: 68px;
 }
 
 /* WIDE-SCREEN NAVIGATION: customize independently of .mobile-nav below. */
@@ -150,6 +151,7 @@ html {
   display: flex;
   gap: 8px;
   align-items: center;
+  transition: background-color 0.2s;
 }
 .desktop-nav .desktop-nav__contact:hover {
   background: var(--ink);
@@ -168,8 +170,8 @@ html {
   background: none;
   border: 0;
   color: var(--blue);
-  width: 44px;
-  min-height: 44px;
+  width: 70px;
+  height: 48px;
   align-items: center;
   justify-content: center;
 }
@@ -198,6 +200,7 @@ html {
   gap: 8px;
   background: var(--blue);
   color: white;
+  transition: background-color 0.2s;
 }
 .mobile-nav .mobile-nav__contact:hover {
   background: var(--ink);
@@ -220,7 +223,7 @@ html {
   justify-content: center;
   align-items: flex-start;
   gap: 3px;
-  width: 48px;
+  width: 70px;
   height: 48px;
 }
 .menu-button-design span {
@@ -229,10 +232,10 @@ html {
   background-color: var(--blue);
   border-radius: 3px;
   transition:
-    width 0.25s ease,
-    transform 0.25s ease,
-    background-color 0.25s ease,
-    margin-left 0.25s ease;
+    width 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    margin-left 0.3s ease;
 }
 
 .hero {
@@ -494,6 +497,7 @@ html {
   font-weight: 400;
 }
 .contact-form input,
+.contact-form select,
 .contact-form textarea {
   width: 100%;
   margin-top: 8px;
@@ -505,6 +509,7 @@ html {
   border-radius: 0;
 }
 .contact-form input:focus,
+.contact-form select:focus,
 .contact-form textarea:focus {
   border-color: var(--blue);
   box-shadow: 0 0 0 2px rgba(18, 59, 93, 0.1);
@@ -520,11 +525,16 @@ html {
   font-weight: 700;
   text-decoration: none;
   transition:
-    transform 0.2s,
     background 0.2s;
 }
 .button:hover {
-  transform: translateY(-2px);
+  background-color: var(--dark-red);
+}
+.button.button:disabled{
+  transform: translateY(0px);
+  background: #ccc;
+  color: #666;
+  cursor: default;
 }
 .button--red {
   background: var(--red);
@@ -542,7 +552,12 @@ html {
 .form-success {
   margin: 14px 0 0;
   color: #327451;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+}
+.form-failure {
+  margin: 14px 0 0;
+  color: var(--red);
+  font-size: 0.8rem;
 }
 .map-wrap {
   height: 390px;
@@ -765,7 +780,7 @@ html {
 .site-footer {
   background: #0c2a42;
   color: white;
-  padding: 24px 22px;
+  padding: 20px 22px;
 }
 .footer-inner {
   width: min(1140px, 100%);
@@ -783,12 +798,12 @@ html {
 }
 .footer-inner > p {
   color: #a9bac5;
-  font-size: 1rem;
+  font-size: 0.85rem;
 }
 .footer-links {
   margin-left: auto;
   display: flex;
-  gap: 20px;
+  gap: 14px;
 }
 .footer-links a {
   color: white;
@@ -879,6 +894,15 @@ html {
   }
   .contact-grid {
     padding: 0 22px 80px;
+  }
+  .club-mark--compact span {
+    font-size: 1.65rem;
+  }
+  .club-mark--compact strong {
+    font-size: 0.67rem;
+  }
+  .club-mark-logo--compact {
+    width: 56px;
   }
   .footer-inner {
     flex-wrap: wrap;
