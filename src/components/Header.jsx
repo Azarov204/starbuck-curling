@@ -92,13 +92,13 @@ export function Header() {
           ) : (
             // Curling rock aiming right (closed menu)
             <div className="menu-button-design">
-              <span className="w-5.5 ml-5"></span>
-              <span className="w-2.75 ml-8.5"></span>
-              <span className="w-10 ml-2.25"></span>
-              <span className="w-12.5 ml-1"></span>
-              <span className="w-12.5 ml-1"></span>
-              <span className="w-12.5 ml-1"></span>
-              <span className="w-10 ml-2.25"></span>
+              <span className="w-5.5 ml-10"></span>
+              <span className="w-2.75 ml-13.5"></span>
+              <span className="w-10 ml-7.25"></span>
+              <span className="w-12.5 ml-6"></span>
+              <span className="w-12.5 ml-6"></span>
+              <span className="w-12.5 ml-6"></span>
+              <span className="w-10 ml-7.25"></span>
             </div>
           )}
         </button>
