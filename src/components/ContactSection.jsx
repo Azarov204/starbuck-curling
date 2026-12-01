@@ -11,7 +11,7 @@ export function ContactSection({ showMap = false }) {
     event.preventDefault();
     const formData = new FormData(event.target);
     formData.append("subject", "Starbuck Curling Club Website Submission");
-    formData.append("access_key", "3387ae68-0db6-4a8f-99a6-2ae920b23d0a");
+    formData.append("access_key", "827456ad-13d2-4dc3-9a5b-688b53c0be56");
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
