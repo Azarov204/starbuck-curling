@@ -7,9 +7,9 @@ export function Footer() {
       <div className="footer-inner">
         <ClubMark compact />
         <div className="footer-links">
+          <Link to="/home">Home</Link>
           <Link to="/leagues">Leagues</Link>
-          <Link to="/facility-rentals">Rent the club</Link>
-          <a href="mailto:hello@starbuckcurlingclub.ca">Email us</a>
+          <Link to="/facility-rentals">Facility</Link>
         </div>
         <p className="copyright">
           © {new Date().getFullYear()} Starbuck Curling Club
