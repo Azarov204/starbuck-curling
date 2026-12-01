@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
 
 export function ContactSection({ showMap = false }) {
   const [sent, setSent] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
   const [submitMsg, setSubmitMsg] = useState("");
+  const [buttonMsg, setButtonMsg] = useState("Send message");
 
   const submit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
-    formData.append("subject", "New Starbuck Curling Club Website Submission");
-    formData.append("access_key", "827456ad-13d2-4dc3-9a5b-688b53c0be56");
+    formData.append("subject", "Starbuck Curling Club Website Submission");
+    formData.append("access_key", "3387ae68-0db6-4a8f-99a6-2ae920b23d0a");
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -17,14 +19,16 @@ export function ContactSection({ showMap = false }) {
     });
 
     const data = await response.json();
+    setSent(true);
 
     if (data.success) {
-      setSent(true);
-      setSubmitMsg("Thanks! Your message has been sent.");
-      event.currentTarget.reset();
+      setSentSuccess(true);
+      setSubmitMsg("Thanks! We'll get back to you as soon as we can.");
+      setButtonMsg("Message sent");
     } else {
-      console.log("Error", data);
-      setSubmitMsg("Error! Something went wrong.");
+      setSentSuccess(false);
+      setSubmitMsg("Error! Something went wrong. Please try again later.");
+      setButtonMsg("Message failed");
     }
   };
 
@@ -85,10 +89,22 @@ export function ContactSection({ showMap = false }) {
           </div>
 
           <div className="field-row">
-            {/* Subject */}
+            {/* Reason */}
             <label>
-              Subject
-              <input name="subject" required placeholder="How can we help?" />
+              Reason
+              <select
+                name="Reason for inquiry"
+                type="text"
+                required
+                defaultValue=""
+              >
+                <option value="" disabled>Select a reason...</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Men's Curling">Men's Curling</option>
+                <option value="Women's Curling">Women's Curling</option>
+                <option value="Rental Inquiry">Rental Inquiry</option>
+                <option value="Other">Other</option>
+              </select>
             </label>
 
             {/* Phone */}
@@ -108,11 +124,16 @@ export function ContactSection({ showMap = false }) {
               placeholder="Tell us a little more..."
             />
           </label>
-          <button className="button button--red" type="submit">
-            Send message <ArrowRight size={17} />
+          <button className="button button--red" type="submit" disabled={sent}>
+            {buttonMsg}<Send size={17} />
           </button>
-          {sent && (
+          {sent && sentSuccess && (
             <p className="form-success" role="status">
+              {submitMsg}
+            </p>
+          )}
+          {sent && !sentSuccess && (
+            <p className="form-failure" role="status">
               {submitMsg}
             </p>
           )}
